@@ -76,12 +76,25 @@ export default function Footer() {
 
       </div>
 
-      <div className="footer-bottom">
-        <p>
-          © {new Date().getFullYear()} AV Wooden Craft.
-          All rights reserved.
-        </p>
-      </div>
+      
+<div className="footer-bottom">
+  <p>
+    © {new Date().getFullYear()} AV Wooden Craft.
+    All rights reserved.
+  </p>
+
+  <p className="developer-credit">
+    Designed & Developed by{' '}
+    <a
+      href="https://chakriontechnologies.in/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Chakrion Technologies
+    </a>
+  </p>
+</div>
+
     </footer>
   );
 }
