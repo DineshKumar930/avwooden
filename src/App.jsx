@@ -1,16 +1,21 @@
+
 import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Loader from './components/Loader';
 import ScrollProgress from './components/ScrollProgress';
 import CursorGlow from './components/CursorGlow';
+import FloatingContact from './pages/FloatingContact';
+
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
+
 import './App.css';
 
 export default function App() {
@@ -28,10 +33,15 @@ export default function App() {
 
   return (
     <div className="app">
-      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
+      <AnimatePresence>
+        {loading && <Loader />}
+      </AnimatePresence>
+
       <ScrollProgress />
       <CursorGlow />
+
       <Navbar />
+
       <AnimatePresence mode="wait">
         <motion.main
           key={location.pathname}
@@ -49,7 +59,12 @@ export default function App() {
           </Routes>
         </motion.main>
       </AnimatePresence>
+
       <Footer />
+
+      {/* Floating WhatsApp & Call Buttons */}
+      <FloatingContact />
+
     </div>
   );
 }
