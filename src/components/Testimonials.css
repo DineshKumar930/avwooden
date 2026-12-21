@@ -1,0 +1,169 @@
+/* ===============================
+   Section Wrapper
+   =============================== */
+.testimonials {
+  padding: 110px 6%;
+  background: linear-gradient(135deg, var(--forest), #24342a);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative glow */
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 149, 91, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* ===============================
+   Empty State
+   =============================== */
+.testimonials-empty {
+  text-align: center;
+  color: var(--beige);
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ===============================
+   Swiper Container
+   =============================== */
+.testimonials-swiper {
+  padding-bottom: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+/* ===============================
+   Testimonial Card
+   =============================== */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(220, 201, 174, 0.14);
+  border-radius: 20px;
+  padding: 34px 30px;
+  backdrop-filter: blur(8px);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(184, 149, 91, 0.5);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Quote icon */
+.testimonial-quote {
+  color: var(--gold);
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+/* Stars */
+.testimonial-stars {
+  display: flex;
+  gap: 4px;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+/* Review text */
+.testimonial-text {
+  color: var(--cream);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+/* Author */
+.testimonial-author strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.testimonial-author span {
+  color: var(--beige);
+  font-size: 0.82rem;
+}
+
+/* ===============================
+   Swiper Pagination
+   =============================== */
+.testimonials .swiper-pagination-bullet {
+  background: var(--beige);
+  opacity: 0.4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.testimonials .swiper-pagination-bullet-active {
+  background: var(--gold);
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 768px) {
+  .testimonials {
+    padding: 80px 5%;
+  }
+
+  .testimonial-card {
+    padding: 26px 22px;
+  }
+
+  .testimonial-text {
+    font-size: 0.94rem;
+  }
+
+  .testimonials-swiper {
+    padding-bottom: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-card {
+    padding: 22px 18px;
+  }
+
+  .testimonial-quote {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ===============================
+   Reduced Motion
+   =============================== */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card,
+  .testimonials .swiper-pagination-bullet {
+    transition: none;
+  }
+
+  .testimonial-card:hover {
+    transform: none;
+  }
+}

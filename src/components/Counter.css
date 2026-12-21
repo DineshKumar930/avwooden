@@ -1,0 +1,13 @@
+.counter { text-align: center; }
+.counter-num {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--gold);
+  display: block;
+}
+.counter-label {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--beige);
+}

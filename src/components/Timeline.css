@@ -1,0 +1,178 @@
+/* ===============================
+   Timeline Container
+   =============================== */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 6%;
+}
+
+/* Connecting line (desktop) */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(220, 201, 174, 0.1),
+    rgba(184, 149, 91, 0.55),
+    rgba(220, 201, 174, 0.1)
+  );
+  pointer-events: none;
+}
+
+/* ===============================
+   Timeline Item
+   =============================== */
+.timeline-item {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Step number circle */
+.timeline-num {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--walnut);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 6px rgba(59, 36, 24, 0.9);
+  transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.timeline-item:hover .timeline-num {
+  transform: scale(1.08);
+  background: var(--gold);
+  color: var(--walnut);
+  border-color: var(--gold);
+}
+
+/* Card */
+.timeline-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(220, 201, 174, 0.12);
+  border-radius: 16px;
+  padding: 22px 18px;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease;
+  width: 100%;
+}
+
+.timeline-item:hover .timeline-card {
+  border-color: rgba(184, 149, 91, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+.timeline-card h3 {
+  color: var(--cream);
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.timeline-card p {
+  color: var(--beige);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 1024px) {
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 40px;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 5%;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 20px;
+    text-align: left;
+    align-items: start;
+  }
+
+  .timeline-num {
+    margin: 0;
+  }
+
+  .timeline-card {
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .timeline-item {
+    grid-template-columns: 56px 1fr;
+    gap: 14px;
+  }
+
+  .timeline-num {
+    width: 56px;
+    height: 56px;
+    font-size: 1rem;
+  }
+
+  .timeline-card {
+    padding: 18px 16px;
+  }
+
+  .timeline-card h3 {
+    font-size: 0.98rem;
+  }
+
+  .timeline-card p {
+    font-size: 0.8rem;
+  }
+}
+
+/* ===============================
+   Reduced Motion
+   =============================== */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-num,
+  .timeline-card {
+    transition: none;
+  }
+
+  .timeline-item:hover .timeline-num {
+    transform: none;
+  }
+
+  .timeline-item:hover .timeline-card {
+    transform: none;
+  }
+}

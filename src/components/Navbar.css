@@ -1,0 +1,108 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+.navbar.scrolled {
+  background: rgba(59, 36, 24, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+  padding: 12px 5%;
+}
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navbar-logo img { height: 46px; width: auto; }
+.navbar-logo span {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  color: var(--cream);
+  letter-spacing: 0.5px;
+}
+.navbar-links {
+  display: flex;
+  gap: 36px;
+}
+.navbar-links a {
+  color: var(--cream);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.navbar-links a:hover::after,
+.navbar-links a.active::after { width: 100%; }
+.navbar-links a.active { color: var(--gold); }
+.navbar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--walnut);
+  padding: 10px 22px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.navbar-cta:hover { transform: translateY(-2px); background: var(--beige); }
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--cream);
+}
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--walnut);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 5%;
+  gap: 16px;
+  overflow: hidden;
+}
+.mobile-menu a {
+  color: var(--cream);
+  font-size: 1.05rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(220, 201, 174, 0.15);
+}
+.mobile-cta {
+  background: var(--gold);
+  color: var(--walnut) !important;
+  text-align: center;
+  padding: 12px;
+  border-radius: 40px;
+  font-weight: 600;
+  border: none !important;
+}
+
+@media (max-width: 900px) {
+  .navbar-links, .navbar-cta { display: none; }
+  .navbar-toggle { display: block; }
+  .navbar-logo img { height: 40px; }
+  .navbar-logo span { font-size: 1rem; }
+}

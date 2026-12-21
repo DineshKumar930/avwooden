@@ -1,0 +1,89 @@
+.page-hero {
+  position: relative;
+  height: 52vh;
+  min-height: 380px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(30, 18, 10, 0.7), rgba(30, 18, 10, 0.6));
+}
+.page-hero-content { position: relative; z-index: 2; padding: 0 20px; }
+.page-hero-content p {
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+.page-hero-content h1 { color: var(--cream); font-size: clamp(1.8rem, 4.5vw, 3.2rem); }
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 100px 6%;
+  background: var(--white);
+}
+.about-story-text .section-heading { text-align: left; padding: 0; margin-bottom: 24px; }
+.about-story-text p { color: var(--brown); margin-bottom: 16px; }
+.about-story-img { border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px rgba(59, 36, 24, 0.18); }
+.about-story-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.about-philosophy { padding: 100px 6%; background: var(--cream); }
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.philosophy-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px 30px;
+  box-shadow: 0 10px 34px rgba(59, 36, 24, 0.08);
+}
+.philosophy-card h3 { color: var(--walnut); margin-bottom: 12px; font-size: 1.15rem; }
+.philosophy-card p { color: var(--brown); font-size: 0.92rem; }
+
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 100px 6%;
+  background: var(--white);
+}
+.about-values-img { border-radius: 24px; overflow: hidden; }
+.about-values-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-values-text .section-heading { text-align: left; padding: 0; margin-bottom: 26px; }
+.about-values-text ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.about-values-text li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brown);
+  font-size: 1rem;
+}
+.about-values-text li span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--walnut);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .about-story, .about-values { grid-template-columns: 1fr; gap: 36px; }
+}

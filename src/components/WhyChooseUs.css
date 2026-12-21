@@ -1,0 +1,130 @@
+/* ===============================
+   Section Wrapper
+   =============================== */
+.why {
+  padding: 110px 6%;
+  background: var(--cream);
+  position: relative;
+}
+
+/* ===============================
+   Grid
+   =============================== */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===============================
+   Card
+   =============================== */
+.why-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 34px 28px;
+  box-shadow: 0 10px 34px rgba(59, 36, 24, 0.08);
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.why-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 22px 50px rgba(59, 36, 24, 0.16);
+}
+
+/* ===============================
+   Icon
+   =============================== */
+.why-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--walnut);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+.why-card:hover .why-icon {
+  background: var(--gold);
+  color: var(--walnut);
+  transform: scale(1.06) rotate(-3deg);
+}
+
+/* ===============================
+   Text
+   =============================== */
+.why-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  color: var(--walnut);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.why-card p {
+  color: var(--brown);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 900px) {
+  .why {
+    padding: 90px 5%;
+  }
+
+  .why-grid {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .why {
+    padding: 80px 5%;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .why-card {
+    padding: 28px 22px;
+  }
+
+  .why-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 16px;
+  }
+
+  .why-card h3 {
+    font-size: 1.02rem;
+  }
+
+  .why-card p {
+    font-size: 0.86rem;
+  }
+}
+
+/* ===============================
+   Reduced Motion
+   =============================== */
+@media (prefers-reduced-motion: reduce) {
+  .why-card,
+  .why-icon {
+    transition: none;
+  }
+
+  .why-card:hover .why-icon {
+    transform: none;
+  }
+}

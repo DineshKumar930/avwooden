@@ -1,0 +1,164 @@
+/* ===============================
+   Gallery Item
+   =============================== */
+.gallery-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--walnut);
+  box-shadow: 0 10px 30px rgba(59, 36, 24, 0.12);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  break-inside: avoid;
+}
+
+.gallery-item:hover {
+  box-shadow: 0 24px 60px rgba(59, 36, 24, 0.26);
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Image frame (keeps consistent crop + zoom) */
+.gallery-item-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gallery-item-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.gallery-item:hover .gallery-item-frame img {
+  transform: scale(1.1);
+}
+
+/* ===============================
+   Hover Overlay
+   =============================== */
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(59, 36, 24, 0.94) 0%,
+    rgba(59, 36, 24, 0.55) 45%,
+    rgba(59, 36, 24, 0.05) 75%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-item-overlay,
+.gallery-item:focus-visible .gallery-item-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Category label */
+.gallery-cat {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Title */
+.gallery-item-overlay h4 {
+  color: var(--cream);
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+/* Description */
+.gallery-item-overlay p {
+  color: var(--beige);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 2px;
+}
+
+/* Expand icon badge */
+.gallery-expand {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--walnut);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transform: scale(0.85);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease, background 0.3s ease;
+}
+
+.gallery-item:hover .gallery-expand,
+.gallery-item:focus-visible .gallery-expand {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.gallery-expand:hover {
+  background: var(--beige);
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 560px) {
+  .gallery-item-overlay {
+    padding: 16px;
+  }
+
+  .gallery-item-overlay h4 {
+    font-size: 1rem;
+  }
+
+  .gallery-item-overlay p {
+    font-size: 0.78rem;
+  }
+
+  .gallery-expand {
+    width: 30px;
+    height: 30px;
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* ===============================
+   Reduced Motion
+   =============================== */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item-frame img,
+  .gallery-item-overlay,
+  .gallery-expand {
+    transition: none;
+  }
+
+  .gallery-item:hover .gallery-item-frame img {
+    transform: none;
+  }
+}
