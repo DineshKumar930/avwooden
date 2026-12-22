@@ -86,7 +86,7 @@ export default function About() {
 
       <section className="about-values">
         <div className="about-values-img">
-          <img src="/images/abt.jpeg" alt="Craftsmanship" loading="lazy" />
+          <img src="/images/abt2.jpeg" alt="Craftsmanship" loading="lazy" />
         </div>
         <div className="about-values-text">
           <SectionHeading eyebrow="What We Stand For" title="Our Commitments" />
