@@ -7,10 +7,10 @@ export const galleryItems = [
   { id: 6, title: 'Custom Bookshelf', category: 'Custom Woodwork', img: '/images/gal7.jpeg', desc: 'Floor-to-ceiling custom bookshelf.' },
   { id: 7, title: 'Study Desk', category: 'Furniture', img: '/images/gal8.jpeg', desc: 'Minimal study desk with cable management.' },
   { id: 8, title: 'Island Counter', category: 'Kitchen', img: '/images/gal9.jpeg', desc: 'Butcher-block island with seating.' },
-  { id: 9, title: 'Walk-in Wardrobe', category: 'Bedroom', img: '/images/gallery-9.jpg', desc: 'Walk-in wardrobe with glass and wood.' },
-  { id: 10, title: 'TV Console', category: 'Living Room', img: '/images/gallery-10.jpg', desc: 'Floating TV console in rich brown.' },
-  { id: 11, title: 'Window Frames', category: 'Doors', img: '/images/gallery-11.jpg', desc: 'Custom wooden window frames.' },
-  { id: 12, title: 'Swing Set', category: 'Custom Woodwork', img: '/images/gallery-12.jpg', desc: 'Outdoor wooden swing set.' },
+  { id: 9, title: 'Walk-in Wardrobe', category: 'Bedroom', img: '/images/ddd.jpeg', desc: 'Walk-in wardrobe with glass and wood.' },
+  { id: 10, title: 'TV Console', category: 'Living Room', img: '/images/kitchen.jpeg', desc: 'Floating TV console in rich brown.' },
+  { id: 11, title: 'Window Frames', category: 'Doors', img: '/images/door.jpeg', desc: 'Custom wooden window frames.' },
+  { id: 12, title: 'Swing Set', category: 'Custom Woodwork', img: '/images/door1.jpeg', desc: 'Outdoor wooden swing set.' },
 ];
 
 export const categories = ['All', 'Furniture', 'Kitchen', 'Bedroom', 'Living Room', 'Doors', 'Custom Woodwork'];
