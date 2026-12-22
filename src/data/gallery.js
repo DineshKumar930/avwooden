@@ -9,7 +9,7 @@ export const galleryItems = [
 
   { id: 7, title: 'Walk-in Wardrobe', category: 'Bedroom', img: '/images/ddd.jpeg', desc: 'Walk-in wardrobe with glass and wood.' },
   { id: 8, title: 'TV Console', category: 'Living Room', img: '/images/kitchen.jpeg', desc: 'Floating TV console in rich brown.' },
-  { id: 9, title: 'Window Frames', category: 'Doors', img: '/images/sal2.jpeg', desc: 'Custom wooden window frames.' },
+  { id: 9, title: 'Window Frames', category: 'Doors', img: '/images/sal2.png', desc: 'Custom wooden window frames.' },
   { id: 10, title: 'Swing Set', category: 'Custom Woodwork', img: '/images/door1.jpeg', desc: 'Outdoor wooden swing set.' },
 ];
 
